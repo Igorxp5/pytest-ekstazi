@@ -34,6 +34,18 @@ pytest --ekstazi --ekstazi-file path/to/bar.json
 
 **Run the plugin always in the same directory or pass full path of the configuration file, otherwise the plugin will not be able to select the test case based on previous result.**
 
+## Command line options
+
+The plugin registers the following pytest command line options (defined in `pytest_addoption` in `pytest_ekstazi/plugin.py`):
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `--ekstazi` | `False` | Enables the Ekstazi plugin. Without it the plugin does nothing. |
+| `--ekstazi-file` | `ekstazi.json` in the current working directory | Location of the Ekstazi configuration file. The file contains the test cases' file dependencies and the hashes of their content. |
+| `--no-ekstazi-selection` | selection enabled | Skips the selection phase, so every test case runs. The test hashes, dependencies and test results are still computed and saved to the configuration file at the end of the session. |
+
+`--no-ekstazi-selection` is useful when you want to refresh the dependency data (for example after changing fixtures or moving files) without letting Ekstazi skip any test case.
+
 ## Development
 
 To setup the development environment, first make sure `Python >= 3.7` is installed in your machine. So clone the repo:
